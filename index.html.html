@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boundless | Web3</title>
+<meta name="description" content="Boundless — Focused on blockchain, decentralized systems, and AI. Seeking high-signal opportunities and sharing precise insights. Quiet consistency.">
+<meta name="author" content="Boundless">
+<link rel="canonical" href="https://rabbhq.site/">
+<meta property="og:title" content="Boundless | Web3">
+<meta property="og:image" content="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg">
+<meta property="twitter:creator" content="@boundlessoracle">
+<link rel="icon" href="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000;
+  --surface: #16181c;
+  --border: #2f3336;
+  --text: #e7e9ea;
+  --muted: #71767b;
+  --accent: #d6ff3f;
+  --blue: #1d9bf0;
+  --heart: #f91880;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+.gate {
+  position: fixed; inset: 0; background: #000; z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.gate-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; max-width: 360px; width: 100%; text-align: center;
+}
+.gate-box h2 { margin-bottom: 8px; }
+.gate-box p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.gate-box input {
+  width: 100%; background: #000; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; color: var(--text); margin-bottom: 12px; font-size: 15px;
+}
+.container { max-width: 600px; margin: 0 auto; }
+.page { display: none; }
+.page.active { display: block; }
+.profile-header { border-bottom: 1px solid var(--border); }
+.cover {
+  height: 120px;
+  background: url('https://pbs.twimg.com/profile_banners/1988124947022311429/1796637442') center/cover no-repeat;
+  position: relative;
+}
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.4)); }
+.avatar-wrap { position: relative; margin-top: -40px; margin-left: 16px; }
+.avatar { width: 80px; height: 80px; border-radius: 50%; border: 4px solid var(--bg); object-fit: cover; }
+.profile-info { padding: 8px 16px 16px; }
+.name { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.handle { color: var(--muted); font-size: 14px; }
+.bio { margin: 10px 0; font-size: 15px; }
+.meta { color: var(--muted); font-size: 14px; display: flex; gap: 16px; margin: 8px 0; flex-wrap: wrap; }
+.stats { display: flex; gap: 20px; font-size: 14px; margin: 10px 0; }
+.stats strong { color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  background: var(--text); color: var(--bg); border: none; border-radius: 999px;
+  padding: 10px 18px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn.accent { background: var(--accent); color: #000; }
+.section { padding: 20px 16px; border-bottom: 1px solid var(--border); }
+.section-title { font-weight: 800; font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.section-title span { color: var(--accent); }
+.collab-grid { display: grid; gap: 10px; }
+.collab-card, .gallery-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+}
+.collab-card h3, .gallery-item strong { font-size: 16px; margin-bottom: 6px; }
+.gallery-item strong { color: var(--accent); display: block; }
+.collab-card p, .gallery-item p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.gallery { display: grid; gap: 10px; }
+.contact-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+.contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.contact-links a {
+  flex: 1; min-width: 120px; text-align: center; padding: 12px; border-radius: 12px;
+  background: #000; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
+}
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; background: #000; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; color: var(--text); font-family: inherit; font-size: 15px;
+}
+.form-group textarea { min-height: 90px; resize: vertical; }
+.post { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+.post-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.post-content { flex: 1; }
+.pinned { color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.post-header { display: flex; gap: 6px; font-size: 15px; margin-bottom: 4px; flex-wrap: wrap; }
+.post-handle, .post-time { color: var(--muted); }
+.post-text { font-size: 15px; white-space: pre-wrap; margin-bottom: 8px; }
+.post-media { border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); background: #000; }
+.post-media video { width: 100%; max-height: 360px; display: block; }
+.actions-bar { display: flex; gap: 24px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.action { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px; border-radius: 20px; }
+.action:hover { background: rgba(214,255,63,0.08); color: var(--accent); }
+.action.liked { color: var(--heart); }
+.admin-panel { padding: 16px; background: #111; margin: 16px; border-radius: 12px; border: 1px solid var(--border); }
+.admin-panel h3 { margin-bottom: 12px; }
+.activity-log { font-size: 13px; color: var(--muted); max-height: 220px; overflow-y: auto; }
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #000;
+  border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+  padding: 10px 0; z-index: 100;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; cursor: pointer; background: none; border: none; }
+.nav-item.active { color: var(--text); }
+.nav-item svg { width: 26px; height: 26px; fill: currentColor; }
+.badge { position: absolute; top: -4px; right: -6px; background: var(--blue); color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 5px; font-weight: 700; }
+.footer { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <h2>Boundless</h2>
+    <p>Enter your 𝕏 username or email to continue.</p>
+    <input type="text" id="gateInput" placeholder="𝕏 username or email">
+    <button class="btn accent" onclick="
+      const val = document.getElementById('gateInput').value.trim();
+      if (!val) { alert('Please enter a name or email.'); return; }
+      localStorage.setItem('boundless_visitor', val);
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'flex';
+    " style="width:100%;">Continue</button>
+  </div>
+</div>
+
+<div class="container" id="main" style="display:none;">
+  <div class="page active" id="home">
+    <div class="profile-header">
+      <div class="cover"></div>
+      <div class="avatar-wrap">
+        <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" alt="Boundless" class="avatar">
+      </div>
+      <div class="profile-info">
+        <div class="name">Boundless <span style="color:var(--blue)">✓</span></div>
+        <div class="handle">@boundlessoracle</div>
+        <div class="bio">Boundless | Web3<br>Focused on blockchain, decentralized systems, and AI. Seeking high-signal opportunities and sharing precise insights. Quiet consistency.</div>
+        <div style="margin:8px 0 4px;font-size:14.5px;color:var(--muted);">Open to high-signal collaborations on campaigns, content strategy, and Web3/AI projects that value quality over volume.</div>
+        <div class="meta">
+          <span>📍 Building onchain</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;background:#00ba7c;border-radius:50%;"></span> Active</span>
+        </div>
+        <div class="stats">
+          <span><strong id="followerCount">1.2K</strong> Followers</span>
+          <span><strong>Open</strong> for collabs</span>
+        </div>
+        <div class="actions">
+          <a href="#contact" class="btn accent">Collaborate</a>
+          <a href="https://x.com/intent/follow?screen_name=boundlessoracle" target="_blank" class="btn outline">Follow on X</a>
+          <a href="https://t.me/boundlessoracles" target="_blank" class="btn outline">Telegram</a>
+          <a href="https://discord.com/users/mr_rabb" target="_blank" class="btn outline">Discord</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>◆</span> Collaboration & Partnerships</div>
+      <div class="collab-grid">
+        <div class="collab-card">
+          <h3>High-Signal Insights</h3>
+          <p>Precise analysis and commentary on blockchain, decentralized systems, and AI opportunities.</p>
+        </div>
+        <div class="collab-card">
+          <h3>Community & Content</h3>
+          <p>Consistent, quality-focused engagement and content that prioritizes signal over noise.</p>
+        </div>
+        <div class="collab-card">
+          <h3>Partnerships</h3>
+          <p>Open to collaborating with projects and teams on high-signal initiatives across Web3 and AI.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>◆</span> Previously Worked Projects</div>
+      <div class="gallery">
+        <div class="gallery-item">
+          <strong>RallyOnChain</strong>
+          <p>Scored campaigns, GHOST credits, quality-focused participation. Originality and alignment over volume.</p>
+        </div>
+        <div class="gallery-item">
+          <strong>Duelbits</strong>
+          <p>Campaign content, quote RTs, livestream CTAs, and consistent creator execution.</p>
+        </div>
+        <div class="gallery-item">
+          <strong>1win</strong>
+          <p>Creator program content, Discord chat-to-earn, and campaign posts.</p>
+        </div>
+        <div class="gallery-item">
+          <strong>Hazels / Pulse</strong>
+          <p>Attention layer, contribution NFTs, staking mechanics, and leaderboard participation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="contact">
+      <div class="section-title"><span>◆</span> Let’s Connect</div>
+      <div class="contact-box">
+        <p style="margin-bottom:16px;color:var(--muted);">Direct links or send a brief. I’ll respond on X or Telegram.</p>
+        <div class="contact-links">
+          <a href="https://x.com/messages/compose?recipient_id=1988124947022311429" target="_blank">Message on X</a>
+          <a href="https://t.me/boundlessoracles" target="_blank">Telegram</a>
+          <a href="https://x.com/intent/follow?screen_name=boundlessoracle" target="_blank">Follow on X</a>
+        </div>
+        <form onsubmit="event.preventDefault(); sendBrief();">
+          <div class="form-group">
+            <label>What are you looking for?</label>
+            <select id="service">
+              <option>Collaboration / partnership</option>
+              <option>Insights or content</option>
+              <option>Project discussion</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Brief message</label>
+            <textarea id="brief" placeholder="Tell me about the opportunity or what you need..."></textarea>
+          </div>
+          <button type="submit" class="btn accent" style="width:100%;">Send via X</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Pinned post -->
+    <div class="post">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="pinned">📌 Pinned</div>
+        <div class="post-header">
+          <span class="post-name">Boundless</span>
+          <span class="post-handle">@boundlessoracle</span>
+          <span class="post-time">· Pinned</span>
+        </div>
+        <div class="post-text">Who is Boundless?
+
+Focused on blockchain, decentralized systems, and AI.
+Seeking high-signal opportunities.
+Sharing precise insights.
+Quiet consistency.
+
+@boundlessoracle
+t.me/boundlessoracles</div>
+        <div class="post-media">
+          <video controls playsinline preload="metadata" src="RaBB_Who_Am_I_Final.mp4"></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posts with like + comment -->
+    <div class="post" data-id="1">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 2d</span></div>
+        <div class="post-text">Quiet consistency beats loud noise. Building in the background while others chase volume.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(1)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(1, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" data-id="2">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 4d</span></div>
+        <div class="post-text">High-signal opportunities over hype. Precision over noise. That’s the filter.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(2)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(2, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" data-id="3">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 1w</span></div>
+        <div class="post-text">Blockchain + AI intersection is where the real work is happening right now. Watching closely.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(3)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(3, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" data-id="4">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 2w</span></div>
+        <div class="post-text">Previously contributed to quality-focused campaigns. Still the same standard: signal over volume.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(4)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(4, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" data-id="5">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 3d</span></div>
+        <div class="post-text">Watching creator infrastructure closely. The shift from one-off outputs to something people can actually own and return to is the part that matters.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(5)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(5, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" data-id="6">
+      <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
+      <div class="post-content">
+        <div class="post-header"><span class="post-name">Boundless</span><span class="post-handle">@boundlessoracle</span><span class="post-time">· 6d</span></div>
+        <div class="post-text">Most noise in the space is volume without signal. The edge is still just showing up with precision and consistency.</div>
+        <div class="actions-bar">
+          <div class="action" onclick="comment(6)">💬 <span class="c-count">0</span></div>
+          <div class="action" onclick="like(6, this)">♥ <span class="l-count">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Boundless · Quiet consistency.<br>Web3<br><br>
+      <a href="https://x.com/boundlessoracle" target="_blank" style="color:var(--muted);text-decoration:none;margin:0 8px;">X</a>
+      <a href="https://t.me/boundlessoracles" target="_blank" style="color:var(--muted);text-decoration:none;margin:0 8px;">Telegram</a>
+      <a href="https://discord.com/users/mr_rabb" target="_blank" style="color:var(--muted);text-decoration:none;margin:0 8px;">Discord</a>
+    </div>
+  </div>
+
+  <div class="page" id="notifications">
+    <div class="admin-panel" id="adminLocked">
+      <h3>Owner Only</h3>
+      <p style="color:var(--muted);margin-bottom:12px;">Enter password to view activity.</p>
+      <div style="position:relative;">
+        <input type="password" id="adminPass" placeholder="Password" style="width:100%;background:#000;border:1px solid var(--border);border-radius:8px;padding:10px 40px 10px 10px;color:var(--text);margin-bottom:10px;">
+        <button type="button" onclick="togglePass()" style="position:absolute;right:8px;top:8px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;">Show</button>
+      </div>
+      <button class="btn accent" onclick="unlockAdmin()">Unlock</button>
+    </div>
+    <div class="admin-panel" id="adminUnlocked" style="display:none;">
+      <h3>Activity & Visits</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Only visible to you.</p>
+      <div class="activity-log" id="activityLog">No activity yet.</div>
+      <button onclick="clearActivity()" style="margin-top:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:8px 16px;border-radius:8px;cursor:pointer;">Clear</button>
+    </div>
+  </div>
+
+  <div class="page" id="messages">
+    <div style="padding:40px 20px;text-align:center;color:var(--muted);">
+      <p>Direct messages are open on X, Telegram, or Discord.</p>
+      <a href="https://x.com/messages/compose?recipient_id=1988124947022311429" target="_blank" class="btn accent" style="margin-top:16px;display:inline-block;">Open X Inbox</a>
+      <br><br>
+      <a href="https://t.me/boundlessoracles" target="_blank" class="btn outline">Telegram</a>
+      <br><br>
+      <a href="https://discord.com/users/mr_rabb" target="_blank" class="btn outline">Discord (mr_rabb)</a>
+      <br><br>
+      <p style="margin-top:20px;font-size:14px;">Email: <a href="mailto:mr07052673@gmail.com" style="color:var(--accent);">mr07052673@gmail.com</a><br>
+      <a href="mailto:mr08073@outlook.com" style="color:var(--accent);">mr08073@outlook.com</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav" id="bottomNav" style="display:none;">
+  <button class="nav-item active" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24"><path d="M21.591 7.146L12.52 1.157c-.316-.21-.724-.21-1.04 0l-9.071 5.99c-.26.173-.409.456-.409.757v13.183c0 .502.418.913.917.913h6.552v-7.002h4.042v7.002h6.552c.499 0 .917-.411.917-.913V7.904c0-.301-.149-.584-.409-.757z"/></svg>
+    Home
+  </button>
+  <button class="nav-item" onclick="showPage('notifications')" style="position:relative;">
+    <svg viewBox="0 0 24 24"><path d="M21.697 16.468c-.02-.016-2.14-1.64-2.103-6.03.02-2.532-.812-4.782-2.347-6.335C15.872 2.71 14.01 1.94 12.005 1.93h-.013c-2.004.01-3.866.78-5.242 2.174-1.534 1.553-2.368 3.802-2.346 6.334.037 4.33-2.02 5.967-2.102 6.03-.26.193-.366.53-.265.838.102.308.39.515.712.515h4.92c.102 2.31 1.997 4.16 4.33 4.16s4.226-1.85 4.327-4.16h4.922c.322 0 .61-.207.71-.514.103-.307-.003-.645-.263-.838zM12 20.478c-1.505 0-2.73-1.177-2.828-2.658h5.656c-.1 1.48-1.323 2.66-2.828 2.66zM4.38 16.32c.74-1.132 1.548-3.028 1.524-5.896-.018-2.16.644-3.982 1.913-5.267C8.91 4.05 10.397 3.437 12 3.43c1.603.008 3.087.62 4.18 1.728 1.27 1.285 1.933 3.106 1.915 5.267-.024 2.868.785 4.765 1.525 5.896H4.38z"/></svg>
+    <span class="badge" id="notifBadge" style="display:none;">1</span>
+    Notifs
+  </button>
+  <button class="nav-item" onclick="showPage('messages')">
+    <svg viewBox="0 0 24 24"><path d="M1.998 5.5c0-1.381 1.119-2.5 2.5-2.5h15c1.381 0 2.5 1.119 2.5 2.5v13c0 1.381-1.119 2.5-2.5 2.5h-15c-1.381 0-2.5-1.119-2.5-2.5v-13zm2.5-.5c-.276 0-.5.224-.5.5v2.764l8 3.638 8-3.636V5.5c0-.276-.224-.5-.5-.5h-15zm15.5 5.463l-8 3.636-8-3.638V18.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5v-8.037z"/></svg>
+    Messages
+  </button>
+</div>
+
+<script>
+const ADMIN_PASS = 'Ozovehe@3551';
+const SUPABASE_URL = 'https://drfrrvhbvhvuxaeoymxc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyZnJydmhidmh2dXhhZW95bXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjQ3MzYsImV4cCI6MjExMjc0MDczNn0.18_qbKO0yNCDcuvbL_1sAMFYaMNjuWLwB1I1mOhxCPs';
+
+function getVisitor() {
+  return localStorage.getItem('boundless_visitor') || 'anonymous';
+}
+
+async function supabaseRequest(path, method = 'GET', body = null) {
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      method,
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: body ? JSON.stringify(body) : null
+    });
+    if (!res.ok) {
+      console.log('Supabase error:', res.status, await res.text());
+      return null;
+    }
+    if (method === 'GET') return await res.json();
+    return true;
+  } catch(e) {
+    console.log('Supabase request failed:', e);
+    return null;
+  }
+}
+
+function enterSite() {
+  const val = document.getElementById('gateInput').value.trim();
+  if (!val) return alert('Please enter a name or email.');
+  localStorage.setItem('boundless_visitor', val);
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('bottomNav').style.display = 'flex';
+  try { logActivity('New entry: ' + val); } catch(e) {}
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(id);
+  if (page) page.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+}
+
+function like(id, el) {
+  el.classList.toggle('liked');
+  const countEl = el.querySelector('.l-count');
+  let c = parseInt(countEl.textContent) || 0;
+  countEl.textContent = el.classList.contains('liked') ? c + 1 : Math.max(0, c - 1);
+  const visitor = getVisitor();
+  logActivity(visitor + ' liked post ' + id);
+
+  (async () => {
+    try {
+      const existing = await supabaseRequest(`likes?post_id=eq.${id}&visitor=eq.${encodeURIComponent(visitor)}&select=id`);
+      if (existing && existing.length) {
+        await supabaseRequest(`likes?id=eq.${existing[0].id}`, 'DELETE');
+      } else {
+        await supabaseRequest('likes', 'POST', { post_id: id, visitor });
+      }
+      const likes = await supabaseRequest(`likes?post_id=eq.${id}&select=id`);
+      if (likes && countEl) countEl.textContent = likes.length;
+    } catch(e) {}
+  })();
+}
+
+function comment(id) {
+  const text = prompt('Comment:');
+  if (!text) return;
+  const el = document.querySelector(`.post[data-id="${id}"] .c-count`);
+  if (el) el.textContent = (parseInt(el.textContent) || 0) + 1;
+  const visitor = getVisitor();
+  logActivity(visitor + ' commented on post ' + id + ': ' + text.slice(0, 60));
+
+  (async () => {
+    try {
+      await supabaseRequest('comments', 'POST', { post_id: id, visitor, content: text });
+      const comments = await supabaseRequest(`comments?post_id=eq.${id}&select=id`);
+      if (comments && el) el.textContent = comments.length;
+    } catch(e) {}
+  })();
+}
+
+function sendBrief() {
+  const service = document.getElementById('service').value;
+  const brief = document.getElementById('brief').value.trim();
+  const note = `Hey Boundless — interested in: ${service}\n\n${brief || 'Let’s discuss.'}\n\nFrom rabbhq.site`;
+  navigator.clipboard.writeText(note).then(() => {
+    window.open('https://x.com/messages/compose?recipient_id=1988124947022311429&text=' + encodeURIComponent(note), '_blank');
+  }).catch(() => {
+    window.open('https://x.com/boundlessoracle', '_blank');
+  });
+}
+
+function logActivity(msg) {
+  const acts = JSON.parse(localStorage.getItem('boundless_activity') || '[]');
+  acts.unshift({ time: new Date().toISOString(), msg });
+  if (acts.length > 100) acts.pop();
+  localStorage.setItem('boundless_activity', JSON.stringify(acts));
+  updateActivityLog();
+  const badge = document.getElementById('notifBadge');
+  badge.style.display = 'inline';
+  badge.textContent = acts.length > 9 ? '9+' : acts.length;
+}
+
+function updateActivityLog() {
+  const acts = JSON.parse(localStorage.getItem('boundless_activity') || '[]');
+  const log = document.getElementById('activityLog');
+  if (!acts.length) { log.textContent = 'No activity yet.'; return; }
+  log.innerHTML = acts.slice(0, 30).map(a => `<div>${new Date(a.time).toLocaleString()} · ${a.msg}</div>`).join('');
+}
+
+function togglePass() {
+  const input = document.getElementById('adminPass');
+  const btn = event.currentTarget;
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = 'Hide';
+  } else {
+    input.type = 'password';
+    btn.textContent = 'Show';
+  }
+}
+
+function unlockAdmin() {
+  if (document.getElementById('adminPass').value === ADMIN_PASS) {
+    document.getElementById('adminLocked').style.display = 'none';
+    document.getElementById('adminUnlocked').style.display = 'block';
+    updateActivityLog();
+  } else alert('Wrong password');
+}
+
+function clearActivity() {
+  localStorage.removeItem('boundless_activity');
+  updateActivityLog();
+  document.getElementById('notifBadge').style.display = 'none';
+}
+
+if (localStorage.getItem('boundless_visitor')) {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('bottomNav').style.display = 'flex';
+  setTimeout(() => {
+    for (let i = 1; i <= 6; i++) {
+      supabaseRequest('impressions', 'POST', { post_id: i, visitor: getVisitor() }).catch(() => {});
+    }
+  }, 800);
+} else {
+  document.getElementById('gate').style.display = 'flex';
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('bottomNav').style.display = 'none';
+}
+
+async function updateFollowerCount() {
+  try {
+    const res = await fetch('https://api.fxtwitter.com/boundlessoracle');
+    const data = await res.json();
+    const count = data?.user?.followers;
+    if (typeof count === 'number') {
+      document.getElementById('followerCount').textContent = count >= 1000 ? (count / 1000).toFixed(1) + 'K' : count;
+    }
+  } catch(e) {}
+}
+updateFollowerCount();
+</script>
+</body>
+</html>
