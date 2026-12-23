@@ -120,6 +120,25 @@ body {
 .action { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px; border-radius: 20px; }
 .action:hover { background: rgba(214,255,63,0.08); color: var(--accent); }
 .action.liked { color: var(--heart); }
+
+.action.comment-btn:hover, .action.impression { cursor: default; }
+.action.comment-btn { cursor: pointer; }
+.comments-box { display: none; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+.comments-box.open { display: block; }
+.comment-item { font-size: 14px; margin-bottom: 8px; }
+.comment-item strong { color: var(--text); font-weight: 600; }
+.comment-item span { color: var(--muted); }
+.comment-form { display: flex; gap: 8px; margin-top: 8px; }
+.comment-form input {
+  flex: 1; background: #000; border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 12px; color: var(--text); font-family: inherit; font-size: 14px;
+}
+.comment-form button {
+  background: var(--accent); color: #000; border: none; border-radius: 999px;
+  padding: 8px 14px; font-weight: 700; cursor: pointer;
+}
+.comment-empty { color: var(--muted); font-size: 13px; }
+
 .admin-panel { padding: 16px; background: #111; margin: 16px; border-radius: 12px; border: 1px solid var(--border); }
 .admin-panel h3 { margin-bottom: 12px; }
 .activity-log { font-size: 13px; color: var(--muted); max-height: 220px; overflow-y: auto; }
@@ -254,7 +273,7 @@ body {
     </div>
 
     <!-- Pinned post -->
-    <div class="post">
+    <div class="post" data-id="0">
       <img src="https://pbs.twimg.com/profile_images/2129874484941164545/KnvPAg0M.jpg" class="post-avatar" alt="">
       <div class="post-content">
         <div class="pinned">📌 Pinned</div>
@@ -274,6 +293,11 @@ t.me/BoundlessRabb</div>
         <div class="post-media">
           <video controls playsinline preload="metadata" src="RaBB_Who_Am_I_Final.mp4"></video>
         </div>
+        <div class="actions-bar">
+          <div class="action comment-btn" onclick="toggleComments(0)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
+        </div>
+        <div class="comments-box" id="comments-0"></div>
       </div>
     </div>
 
@@ -285,7 +309,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">Quiet consistency beats loud noise. Building in the background while others chase volume.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(1, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(1)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-1"></div>
       </div>
     </div>
     <div class="post" data-id="2">
@@ -295,7 +322,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">High-signal opportunities over hype. Precision over noise. That’s the filter.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(2, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(2)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-2"></div>
       </div>
     </div>
     <div class="post" data-id="3">
@@ -305,7 +335,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">Blockchain + AI intersection is where the real work is happening right now. Watching closely.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(3, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(3)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-3"></div>
       </div>
     </div>
     <div class="post" data-id="4">
@@ -315,7 +348,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">Previously contributed to quality-focused campaigns. Still the same standard: signal over volume.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(4, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(4)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-4"></div>
       </div>
     </div>
     <div class="post" data-id="5">
@@ -325,7 +361,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">Watching creator infrastructure closely. The shift from one-off outputs to something people can actually own and return to is the part that matters.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(5, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(5)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-5"></div>
       </div>
     </div>
     <div class="post" data-id="6">
@@ -335,7 +374,10 @@ t.me/BoundlessRabb</div>
         <div class="post-text">Most noise in the space is volume without signal. The edge is still just showing up with precision and consistency.</div>
         <div class="actions-bar">
           <div class="action" onclick="like(6, this)">♥ <span class="l-count">0</span></div>
+          <div class="action comment-btn" onclick="toggleComments(6)">💬 <span class="c-count">0</span></div>
+          <div class="action impression" title="Impressions">👁 <span class="i-count">0</span></div>
         </div>
+        <div class="comments-box" id="comments-6"></div>
       </div>
     </div>
 
@@ -458,6 +500,77 @@ function like(id, el) {
   })();
 }
 
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function commentBox(id) {
+  return document.getElementById('comments-' + id);
+}
+
+function renderComments(id, comments) {
+  const box = commentBox(id);
+  if (!box) return;
+  const list = comments.length
+    ? comments.map(c => `<div class="comment-item"><strong>${escapeHtml(c.visitor || 'visitor')}</strong> <span>${escapeHtml(c.content || '')}</span></div>`).join('')
+    : '<div class="comment-empty">No comments yet.</div>';
+  box.innerHTML = list + `<form class="comment-form" onsubmit="submitComment(${id}, this); return false;">
+    <input type="text" maxlength="500" placeholder="Write a comment" aria-label="Write a comment">
+    <button type="submit">Post</button>
+  </form>`;
+  const countEl = document.querySelector(`.post[data-id="${id}"] .c-count`);
+  if (countEl) countEl.textContent = comments.length;
+}
+
+async function loadComments(id) {
+  const comments = await supabaseRequest(`comments?post_id=eq.${id}&select=visitor,content&order=created_at.asc`);
+  if (Array.isArray(comments)) renderComments(id, comments);
+}
+
+async function toggleComments(id) {
+  const box = commentBox(id);
+  if (!box) return;
+  const open = !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  if (open) await loadComments(id);
+}
+
+async function submitComment(id, form) {
+  const input = form.querySelector('input');
+  const content = (input.value || '').trim();
+  if (!content) return;
+  const visitor = getVisitor();
+  const ok = await supabaseRequest('comments', 'POST', { post_id: id, visitor, content });
+  if (!ok) {
+    alert('Comment could not be saved. Try again.');
+    return;
+  }
+  logActivity(visitor + ' commented on post ' + id);
+  input.value = '';
+  await loadComments(id);
+}
+
+async function recordImpressions() {
+  const visitor = getVisitor();
+  for (let i = 0; i <= 6; i++) {
+    const post = document.querySelector(`.post[data-id="${i}"]`);
+    if (!post) continue;
+    const existing = await supabaseRequest(`impressions?post_id=eq.${i}&visitor=eq.${encodeURIComponent(visitor)}&select=id`);
+    if (Array.isArray(existing) && existing.length === 0) {
+      await supabaseRequest('impressions', 'POST', { post_id: i, visitor });
+    }
+    const rows = await supabaseRequest(`impressions?post_id=eq.${i}&select=id`);
+    const countEl = post.querySelector('.i-count');
+    if (countEl && Array.isArray(rows)) countEl.textContent = rows.length;
+    const comments = await supabaseRequest(`comments?post_id=eq.${i}&select=id`);
+    const commentCount = post.querySelector('.c-count');
+    if (commentCount && Array.isArray(comments)) commentCount.textContent = comments.length;
+  }
+}
+
 async function loadCounts() {
   renderLocalLikes();
   for (let i = 1; i <= 6; i++) {
@@ -467,6 +580,7 @@ async function loadCounts() {
       if (likeEl && Array.isArray(likes)) likeEl.textContent = likes.length;
     } catch(e) {}
   }
+  try { await recordImpressions(); } catch(e) {}
 }
 
 function sendBrief() {
