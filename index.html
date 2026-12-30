@@ -634,7 +634,7 @@ flushPendingActivity();
 
 async function updateFollowerCount() {
   try {
-    const res = await fetch('https://api.fxtwitter.com/BoundlessRabb');
+    const res = await fetch('https://api.fxtwitter.com/2/profile/id:1988124947022311429');
     const data = await res.json();
     const count = data?.user?.followers;
     if (typeof count === 'number') {
